@@ -1,0 +1,204 @@
+/* Keep the page calm, legible, and edge-to-edge. */
+:root {
+	color-scheme: dark;
+	--ink: #e8ffff;
+	--mist: #b9e9ed;
+	--teal: #6de7e5;
+	--deep-water: #020b2b;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--deep-water);
+	color: var(--ink);
+	font-family: "DM Sans", sans-serif;
+}
+
+/* The banner creates a tall, immersive first impression. */
+.portfolio-banner {
+	position: relative;
+	display: grid;
+	min-height: 72svh;
+	place-items: center;
+	overflow: hidden;
+	isolation: isolate;
+	padding: 3rem 1.5rem;
+	background: url("Jellyfish.webp") center / cover;
+}
+
+/* The overlay preserves contrast without hiding the underwater texture. */
+.banner-shade {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(2, 13, 48, .3), rgba(1, 7, 28, .82));
+}
+
+.banner-content {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	width: min(100%, 42rem);
+	text-align: center;
+	animation: rise-in .9s ease both;
+}
+
+.eyebrow {
+	margin: 0 0 1.5rem;
+	color: var(--teal);
+	font-size: .73rem;
+	font-weight: 700;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+}
+
+/* A fixed aspect ratio keeps the portrait perfectly circular at every size. */
+.portrait-frame {
+	width: clamp(8rem, 20vw, 11rem);
+	aspect-ratio: 1;
+	margin-bottom: 1.25rem;
+	overflow: hidden;
+	border: 1px solid rgba(232, 255, 255, .8);
+	border-radius: 50%;
+	box-shadow: 0 0 0 .75rem rgba(109, 231, 229, .16), 0 1rem 3rem rgba(0, 0, 0, .4);
+}
+
+.portrait-frame img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+h1,
+h2 {
+	margin: 0;
+	font-family: Manrope, sans-serif;
+	letter-spacing: -.04em;
+}
+
+h1 {
+	font-size: clamp(1.8rem, 4vw, 3rem);
+	line-height: .98;
+}
+
+.scroll-text {
+	margin: 1.25rem 0 0;
+	color: var(--ink);
+	font-size: .9rem;
+	font-weight: 700;
+}
+
+
+
+/* Shared section spacing keeps the portfolio easy to scan. */
+.content-section {
+	padding: clamp(5rem, 10vw, 9rem) max(1.5rem, 10vw);
+}
+
+.section-heading {
+	max-width: 38rem;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.section-heading .eyebrow {
+	margin-bottom: 1rem;
+	font-size: clamp(1rem, 2vw, 2rem);
+}
+
+.section-heading h2 {
+	font-size: 1rem;
+	line-height: 1.05;
+}
+
+.about-section {
+	padding-top: 4rem;
+	padding-bottom: 4rem;
+	background: #061b43;
+}
+
+.about-section h2 {
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.about-copy {
+	max-width: 38rem;
+	margin: 1rem auto 0;
+	color: var(--mist);
+	font-size: clamp(1.1rem, 2vw, 1.35rem);
+	line-height: 1.7;
+	text-align: center;
+}
+
+/* Skills use a simple grid that collapses on small screens. */
+.skills-section {
+	padding-top: 3.5rem;
+	padding-bottom: 3.5rem;
+	background: #031333;
+}
+
+.skill-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1px;
+	margin-top: 2rem;
+	background: rgba(185, 220, 217, .3);
+}
+
+.skill-item {
+	padding: 1.25rem;
+	background: #031333;
+}
+
+.skill-logo {
+	display: block;
+	width: 2.75rem;
+	height: 2.75rem;
+}
+
+.skill-item h3 {
+	margin: 1rem 0 .5rem;
+	font-family: Manrope, sans-serif;
+	font-size: 1.25rem;
+}
+
+.skill-item p {
+	margin: 0;
+	color: var(--mist);
+	line-height: 1.6;
+}
+
+@media (max-width: 620px) {
+	.skill-list {
+		grid-template-columns: 1fr;
+		margin-top: 1.5rem;
+	}
+}
+
+@keyframes rise-in {
+	from { opacity: 0; transform: translateY(1.5rem); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.banner-content { animation: none; }
+	.scroll-arrow { transition: none; }
+}
+
+footer {
+	padding: .5rem;
+	background: var(--deep-water);
+	color: var(--mist);
+	font-size: .9rem;
+	text-align: center;
+}
